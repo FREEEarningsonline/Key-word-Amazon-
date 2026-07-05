@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMA Keyword Research Pro | Real-Time Amazon Data</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional Amazon Keyword Research Tool by Al-Mustafa Academy. Real-time data powered by Rainforest API.">
+    <meta name="keywords" content="Amazon Keyword Research, Real-time Amazon Data, Al-Mustafa Academy, Amazon SEO">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f8fafc; --bg-card: rgba(255, 255, 255, 0.8); --primary: #2563eb;
+            --primary-hover: #1d4ed8; --accent: #06b6d4; --text-main: #1e293b;
+            --text-dim: #64748b; --border: #e2e8f0; --white: #ffffff;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a; --bg-card: rgba(30, 41, 59, 0.7); --primary: #3b82f6;
+            --primary-hover: #60a5fa; --accent: #22d3ee; --text-main: #f1f5f9;
+            --text-dim: #94a3b8; --border: #334155; --white: #1e293b;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        h1, h2, h3, .logo { font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--bg-body); color: var(--text-main); overflow-x: hidden; }
+
+        .blob {
+            position: absolute; width: 400px; height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            filter: blur(80px); opacity: 0.15; z-index: -1; border-radius: 50%;
+            animation: float 20s infinite alternate;
+        }
+        .blob-1 { top: -100px; right: -100px; }
+        .blob-2 { bottom: -100px; left: -100px; animation-delay: -5s; }
+
+        @keyframes float { from { transform: translate(0, 0); } to { transform: translate(50px, 100px); } }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(10px); background: rgba(var(--bg-body), 0.7);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .theme-toggle { cursor: pointer; width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        .hero { text-align: center; padding: 80px 0 50px; animation: fadeIn 0.8s ease; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .hero p { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 40px; max-width: 600px; margin-inline: auto; }
+
+        .search-box {
+            background: var(--bg-card); padding: 10px; border-radius: 100px;
+            display: flex; gap: 10px; max-width: 700px; margin: 0 auto;
+            box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+        }
+
+        .search-box input { flex: 1; border: none; background: transparent; padding: 12px 20px; font-size: 1rem; color: var(--text-main); outline: none; }
+        .btn { padding: 12px 25px; border-radius: 100px; border: none; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .btn-search { background: var(--primary); color: white; }
+        .btn-clear { background: transparent; color: var(--text-dim); }
+
+        .dashboard { display: none; margin-top: 50px; animation: slideUp 0.6s ease; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: var(--bg-card); padding: 25px; border-radius: 20px; border: 1px solid var(--border); text-align: center; transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .stat-card i { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+        .stat-card .value { font-size: 1.8rem; font-weight: 800; color: var(--text-main); display: block; }
+        .stat-card .label { font-size: 0.9rem; color: var(--text-dim); }
+
+        .filters-bar { background: var(--bg-card); padding: 20px; border-radius: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 30px; border: 1px solid var(--border); }
+        .filter-item { display: flex; flex-direction: column; gap: 5px; }
+        .filter-item label { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
+        .filter-item select, .filter-item input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text-main); }
+
+        .table-container { background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); overflow-x: auto; box-shadow: var(--shadow); }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: var(--primary); color: white; padding: 15px 20px; font-size: 0.9rem; }
+        td { padding: 15px 20px; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--text-main); }
+
+        .badge { padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
+        .badge-easy { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        .side-content { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 40px; }
+        .keyword-box { background: var(--bg-card); padding: 25px; border-radius: 20px; border: 1px solid var(--border); }
+        .chips-container { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip { background: var(--white); border: 1px solid var(--border); padding: 8px 15px; border-radius: 100px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; color: var(--text-main); }
+        .chip:hover { border-color: var(--primary); color: var(--primary); }
+
+        .loader-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center; z-index: 1000;
+            flex-direction: column; color: white; gap: 20px;
+        }
+        .spinner { width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.3); border-top: 5px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        footer { margin-top: 100px; padding: 50px 0; background: var(--primary-blue); text-align: center; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .search-box { flex-direction: column; border-radius: 20px; }
+            .btn { width: 100%; justify-content: center; }
+            .side-content { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="loader-overlay" id="loader">
+        <div class="spinner"></div>
+        <p id="loader-text">Connecting to Amazon...</p>
+    </div>
+
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="#" class="logo"><i class="fas fa-chart-line"></i> AMA Keyword Pro</a>
+            <div class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Amazon Keyword Research Tool</h1>
+            <p>Directly connected to Rainforest API. Get real product data, BSR analysis, and competition scores instantly.</p>
+            
+            <div class="search-box">
+                <input type="text" id="keywordInput" placeholder="Search Product Keyword (e.g. Garlic Press)...">
+                <button class="btn btn-clear" id="btnClear">Clear</button>
+                <button class="btn btn-search" id="btnSearch">Search Real Data <i class="fas fa-search"></i></button>
+            </div>
+        </section>
+
+        <div class="dashboard" id="mainDashboard">
+            <div class="stats-grid">
+                <div class="stat-card"><i class="fas fa-eye"></i><span class="value" id="stat-volume">0</span><span class="label">Avg. Search Demand</span></div>
+                <div class="stat-card"><i class="fas fa-bolt"></i><span class="value" id="stat-comp">0%</span><span class="label">Competition Level</span></div>
+                <div class="stat-card"><i class="fas fa-star"></i><span class="value" id="stat-opp">0%</span><span class="label">Opportunity Score</span></div>
+                <div class="stat-card"><i class="fas fa-dollar-sign"></i><span class="value" id="stat-cpc">$0.00</span><span class="label">Avg. Price Point</span></div>
+                <div class="stat-card"><i class="fas fa-list-ol"></i><span class="value" id="stat-count">0</span><span class="label">Products Found</span></div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-item">
+                    <label>Marketplace</label>
+                    <select id="filterCountry">
+                        <option value="amazon.com">United States</option>
+                        <option value="amazon.co.uk">United Kingdom</option>
+                        <option value="amazon.ca">Canada</option>
+                        <option value="amazon.de">Germany</option>
+                        <option value="amazon.in">India</option>
+                    </select>
+                </div>
+                <div class="filter-item" style="margin-left: auto;">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-search" style="padding: 8px 15px; font-size: 0.8rem;" onclick="performSearch()">Refresh Data</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product/Keyword</th>
+                            <th>BSR (Rank)</th>
+                            <th>Price</th>
+                            <th>Reviews</th>
+                            <th>Rating</th>
+                            <th>Difficulty</th>
+                            <th>Opportunity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="keywordTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="side-content">
+                <div class="keyword-box">
+                    <h3><i class="fas fa-magic" style="color: var(--accent);"></i> AI Long-Tail Suggestions</h3>
+                    <div class="chips-container" id="suggestionChips"></div>
+                </div>
+                <div class="keyword-box">
+                    <h3><i class="fas fa-tags" style="color: var(--accent);"></i> Related Keywords</h3>
+                    <div class="chips-container" id="relatedChips"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="font-weight: 800; font-size: 1.5rem; color: var(--white); margin-bottom: 10px;">Al-Mustafa Academy</div>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Professional Amazon Seller Training</p>
+            <p style="font-size: 0.9rem; color: var(--text-dim);">Jhelum, Punjab, Pakistan | +92 343 7269300</p>
+        </div>
+    </footer>
+
+    <script>
+        const API_KEY = '28DCF8EF1742409195DF895096A18974';
+        // Switched to a more reliable CORS Proxy to avoid "Oops" HTML error
+        const PROXY_URL = 'https://corsproxy.io/?';
+
+        const DataService = {
+            async fetchRealAmazonData(keyword, domain) {
+                // IMPORTANT: Use type=search for keyword research, not type=product
+                const targetUrl = `https://api.rainforestapi.com/request?api_key=${API_KEY}&type=search&amazon_domain=${domain}&search_term=${encodeURIComponent(keyword)}`;
+                
+                try {
+                    const response = await fetch(PROXY_URL + encodeURIComponent(targetUrl));
+                    
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    
+                    const text = await response.text();
+                    
+                    // Safety check: If response starts with '<', it's HTML (an error page), not JSON
+                    if (text.trim().startsWith('<')) {
+                        throw new Error("The API returned an HTML error page. This usually means the proxy was blocked or the API key is invalid.");
+                    }
+                    
+                    const parsedData = JSON.parse(text);
+                    
+                    if (!parsedData.search_results) throw new Error("No search results found on Amazon.");
+                    
+                    return parsedData.search_results;
+                } catch (error) {
+                    console.error("API Error:", error);
+                    throw error;
+                }
+            },
+
+            calculateOpportunity(product) {
+                const bsr = product.bestsellers_rank ? product.bestsellers_rank.main_category.rank : 100000;
+                const reviews = product.ratings ? product.ratings.count : 0;
+                let score = 100;
+                if (bsr > 10000) score -= 20;
+                if (bsr > 50000) score -= 30;
+                if (reviews > 500) score -= 20;
+                if (reviews > 2000) score -= 30;
+                return Math.max(10, score);
+            },
+
+            getDifficulty(product) {
+                const reviews = product.ratings ? product.ratings.count : 0;
+                if (reviews < 100) return 'Easy';
+                if (reviews < 500) return 'Medium';
+                if (reviews < 1500) return 'Hard';
+                return 'Very Hard';
+            }
+        };
+
+        const UIManager = {
+            updateStats(products) {
+                const avgPrice = (products.reduce((a, b) => a + (b.price?.value || 0), 0) / products.length).toFixed(2);
+                const avgReviews = Math.round(products.reduce((a, b) => a + (b.ratings?.count || 0), 0) / products.length);
+                const avgOpp = Math.round(products.reduce((a, b) => a + DataService.calculateOpportunity(b), 0) / products.length);
+
+                document.getElementById('stat-volume').innerText = avgReviews.toLocaleString();
+                document.getElementById('stat-comp').innerText = avgReviews > 1000 ? 'High' : 'Low';
+                document.getElementById('stat-opp').innerText = avgOpp + '%';
+                document.getElementById('stat-cpc').innerText = '$' + avgPrice;
+                document.getElementById('stat-count').innerText = products.length;
+            },
+
+            renderTable(products) {
+                const tbody = document.getElementById('keywordTableBody');
+                tbody.innerHTML = '';
+                products.forEach(p => {
+                    const opp = DataService.calculateOpportunity(p);
+                    const diff = DataService.getDifficulty(p);
+                    const badgeClass = diff === 'Easy' ? 'badge-easy' : diff === 'Medium' ? 'badge-medium' : 'badge-hard';
+                    tbody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:600; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.title}</td>
+                            <td>${p.bestsellers_rank ? p.bestsellers_rank.main_category.rank : 'N/A'}</td>
+                            <td>${p.price?.value || 'N/A'} ${p.price?.currency || ''}</td>
+                            <td>${p.ratings?.count || 0}</td>
+                            <td>${p.rating || 'N/A'} ⭐</td>
+                            <td><span class="badge ${badgeClass}">${diff}</span></td>
+                            <td>${opp}%</td>
+                            <td><button class="btn-clear" style="cursor:pointer" onclick="copyText('${p.title.substring(0,20)}...')"><i class="far fa-copy"></i></button></td>
+                        </tr>
+                    `;
+                });
+            },
+
+            renderChips(elementId, products) {
+                const container = document.getElementById(elementId);
+                container.innerHTML = '';
+                const keywords = products.slice(0, 15).map(p => p.category || p.title.split(' ').slice(0,3).join(' '));
+                keywords.forEach(kw => {
+                    container.innerHTML += `<div class="chip" onclick="setSearch('${kw}')">${kw} <i class="fas fa-plus" style="font-size:0.7rem"></i></div>`;
+                });
+            }
+        };
+
+        async function performSearch() {
+            const kw = document.getElementById('keywordInput').value.trim();
+            if (!kw) return alert("Please enter a keyword!");
+
+            document.getElementById('loader').style.display = 'flex';
+            document.getElementById('mainDashboard').style.display = 'none';
+
+            try {
+                const domain = document.getElementById('filterCountry').value;
+                const products = await DataService.fetchRealAmazonData(kw, domain);
+                
+                UIManager.updateStats(products);
+                UIManager.renderTable(products);
+                UIManager.renderChips('suggestionChips', products);
+                UIManager.renderChips('relatedChips', products);
+
+                document.getElementById('mainDashboard').style.display = 'block';
+                window.scrollTo({ top: document.getElementById('mainDashboard').offsetTop - 100, behavior: 'smooth' });
+            } catch (error) {
+                console.error(error);
+                alert("Error: " + error.message + "\n\nTIP: If this is a CORS error, please try a different browser or check your API limit.");
+            } finally {
+                document.getElementById('loader').style.display = 'none';
+            }
+        }
+
+        function setSearch(val) {
+            document.getElementById('keywordInput').value = val;
+            performSearch();
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            alert("Copied!");
+        }
+
+        document.getElementById('btnSearch').onclick = performSearch;
+        document.getElementById('btnClear').onclick = () => {
+            document.getElementById('keywordInput').value = '';
+            document.getElementById('mainDashboard').style.display = 'none';
+        };
+
+        document.getElementById('themeToggle').onclick = () => {
+            const body = document.body;
+            const icon = document.querySelector('#themeToggle i');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+            }
+        };
+
+        document.getElementById('keywordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
+</html>
